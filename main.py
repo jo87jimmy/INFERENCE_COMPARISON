@@ -177,7 +177,7 @@ def benchmark_seg_only(recon_model, seg_model, dataloader, n_repeat=1, label="Se
 def plot_comparison(teacher_result, student_result, save_dir, obj_name):
     """生成教師 vs 學生模型的比較圖表"""
     fig, axes = plt.subplots(2, 2, figsize=(14, 10))
-    fig.suptitle(f'教師模型 vs 學生模型 推論效率比較 — {obj_name}', fontsize=16, fontweight='bold')
+    fig.suptitle(f'Teacher vs Student Model Inference Efficiency Comparison — {obj_name}', fontsize=16, fontweight='bold')
 
     # 1. 平均推論時間比較 (Bar chart)
     ax = axes[0, 0]
@@ -187,7 +187,7 @@ def plot_comparison(teacher_result, student_result, save_dir, obj_name):
     bars = ax.bar(labels, avg_times, yerr=std_times, capsize=5,
                   color=['#e74c3c', '#2ecc71'], edgecolor='black', alpha=0.85)
     ax.set_ylabel('Avg Inference Time (ms)')
-    ax.set_title('平均推論時間 (越低越好)')
+    ax.set_title('Avg Inference Time (Lower is Better)')
     for bar, val in zip(bars, avg_times):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.5,
                 f'{val:.2f} ms', ha='center', va='bottom', fontweight='bold')
@@ -198,7 +198,7 @@ def plot_comparison(teacher_result, student_result, save_dir, obj_name):
     bars = ax.bar(labels, fps_vals, color=['#e74c3c', '#2ecc71'],
                   edgecolor='black', alpha=0.85)
     ax.set_ylabel('Frames Per Second (FPS)')
-    ax.set_title('推論速度 FPS (越高越好)')
+    ax.set_title('Inference Speed FPS (Higher is Better)')
     for bar, val in zip(bars, fps_vals):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.3,
                 f'{val:.1f}', ha='center', va='bottom', fontweight='bold')
@@ -209,7 +209,7 @@ def plot_comparison(teacher_result, student_result, save_dir, obj_name):
     ax.hist(student_result['all_times'], bins=30, alpha=0.6, label='Student', color='#2ecc71')
     ax.set_xlabel('Inference Time (ms)')
     ax.set_ylabel('Count')
-    ax.set_title('推論時間分佈')
+    ax.set_title('Inference Time Distribution')
     ax.legend()
 
     # 4. 加速比與壓縮比資訊表
@@ -219,13 +219,13 @@ def plot_comparison(teacher_result, student_result, save_dir, obj_name):
     fps_ratio = student_result['fps'] / teacher_result['fps'] if teacher_result['fps'] > 0 else float('inf')
 
     info_text = (
-        f"{'指標':<28}{'Teacher (原)':<18}{'Student':<18}{'比值':<12}\n"
+        f"{'Metric':<28}{'Teacher (Orig)':<18}{'Student':<18}{'Ratio':<12}\n"
         f"{'─' * 76}\n"
-        f"{'平均推論時間 (ms)':<24}{teacher_result['avg_time_ms']:<18.2f}{student_result['avg_time_ms']:<18.2f}{speedup:<12.2f}x\n"
-        f"{'標準差 (ms)':<26}{teacher_result['std_time_ms']:<18.2f}{student_result['std_time_ms']:<18.2f}\n"
-        f"{'FPS':<30}{teacher_result['fps']:<18.1f}{student_result['fps']:<18.1f}{fps_ratio:<12.2f}x\n"
-        f"{'總推論時間 (s)':<25}{teacher_result['total_time_s']:<18.3f}{student_result['total_time_s']:<18.3f}\n"
-        f"{'總推論張數':<27}{teacher_result['total_images']:<18}{student_result['total_images']:<18}\n"
+        f"{'Avg Inference Time (ms)':<28}{teacher_result['avg_time_ms']:<18.2f}{student_result['avg_time_ms']:<18.2f}{speedup:<12.2f}x\n"
+        f"{'Std Dev (ms)':<28}{teacher_result['std_time_ms']:<18.2f}{student_result['std_time_ms']:<18.2f}\n"
+        f"{'FPS':<28}{teacher_result['fps']:<18.1f}{student_result['fps']:<18.1f}{fps_ratio:<12.2f}x\n"
+        f"{'Total Inference Time (s)':<28}{teacher_result['total_time_s']:<18.3f}{student_result['total_time_s']:<18.3f}\n"
+        f"{'Total Images':<28}{teacher_result['total_images']:<18}{student_result['total_images']:<18}\n"
     )
     ax.text(0.05, 0.95, info_text, transform=ax.transAxes, fontsize=10,
             verticalalignment='top', fontfamily='monospace',
@@ -242,7 +242,7 @@ def plot_comparison(teacher_result, student_result, save_dir, obj_name):
 def plot_model_params_comparison(teacher_info, student_info, save_dir, obj_name):
     """生成模型參數量 / 大小比較圖"""
     fig, axes = plt.subplots(1, 3, figsize=(16, 5))
-    fig.suptitle(f'模型結構比較 — {obj_name}', fontsize=14, fontweight='bold')
+    fig.suptitle(f'Model Structure Comparison — {obj_name}', fontsize=14, fontweight='bold')
 
     labels = ['Teacher (原)', 'Student']
     colors = ['#e74c3c', '#2ecc71']
@@ -252,7 +252,7 @@ def plot_model_params_comparison(teacher_info, student_info, save_dir, obj_name)
     params = [teacher_info['total_params'] / 1e6, student_info['total_params'] / 1e6]
     bars = ax.bar(labels, params, color=colors, edgecolor='black', alpha=0.85)
     ax.set_ylabel('Parameters (M)')
-    ax.set_title('模型總參數量')
+    ax.set_title('Total Model Parameters')
     for bar, val in zip(bars, params):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.1,
                 f'{val:.2f}M', ha='center', va='bottom', fontweight='bold')
@@ -262,7 +262,7 @@ def plot_model_params_comparison(teacher_info, student_info, save_dir, obj_name)
     sizes = [teacher_info['model_size_mb'], student_info['model_size_mb']]
     bars = ax.bar(labels, sizes, color=colors, edgecolor='black', alpha=0.85)
     ax.set_ylabel('Model Size (MB)')
-    ax.set_title('模型大小')
+    ax.set_title('Model Size')
     for bar, val in zip(bars, sizes):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.1,
                 f'{val:.2f}MB', ha='center', va='bottom', fontweight='bold')
@@ -272,7 +272,7 @@ def plot_model_params_comparison(teacher_info, student_info, save_dir, obj_name)
     gpu_mem = [teacher_info['gpu_mem_mb'], student_info['gpu_mem_mb']]
     bars = ax.bar(labels, gpu_mem, color=colors, edgecolor='black', alpha=0.85)
     ax.set_ylabel('GPU Memory (MB)')
-    ax.set_title('推論 GPU 記憶體使用量')
+    ax.set_title('Inference GPU Memory Usage')
     for bar, val in zip(bars, gpu_mem):
         ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.1,
                 f'{val:.2f}MB', ha='center', va='bottom', fontweight='bold')
@@ -288,7 +288,7 @@ def plot_model_params_comparison(teacher_info, student_info, save_dir, obj_name)
 def plot_stage_breakdown(teacher_recon, teacher_seg, student_recon, student_seg, save_dir, obj_name):
     """生成重建 vs 分割階段時間拆解比較圖"""
     fig, ax = plt.subplots(figsize=(10, 6))
-    fig.suptitle(f'推論階段時間拆解 — {obj_name}', fontsize=14, fontweight='bold')
+    fig.suptitle(f'Inference Stage Time Breakdown — {obj_name}', fontsize=14, fontweight='bold')
 
     x = np.arange(2)
     width = 0.35
@@ -300,7 +300,7 @@ def plot_stage_breakdown(teacher_recon, teacher_seg, student_recon, student_seg,
     bars2 = ax.bar(x + width/2, seg_times, width, label='Segmentation', color='#f39c12', alpha=0.85)
 
     ax.set_ylabel('Avg Inference Time (ms)')
-    ax.set_title('各階段平均推論時間')
+    ax.set_title('Avg Inference Time per Stage')
     ax.set_xticks(x)
     ax.set_xticklabels(['Teacher (原)', 'Student'])
     ax.legend()
@@ -539,7 +539,7 @@ def main(obj_names, args):
         # 生成總覽圖
         if len(all_results) > 1:
             fig, axes = plt.subplots(1, 2, figsize=(14, 6))
-            fig.suptitle('所有物件類別 — 推論效率總覽', fontsize=14, fontweight='bold')
+            fig.suptitle('All Object Categories — Inference Efficiency Overview', fontsize=14, fontweight='bold')
 
             obj_names_list = [r['obj_name'] for r in all_results]
             teacher_times = [r['teacher_result']['avg_time_ms'] for r in all_results]
@@ -553,7 +553,7 @@ def main(obj_names, args):
             ax.bar(x - width/2, teacher_times, width, label='Teacher', color='#e74c3c', alpha=0.85)
             ax.bar(x + width/2, student_times, width, label='Student', color='#2ecc71', alpha=0.85)
             ax.set_ylabel('Avg Inference Time (ms)')
-            ax.set_title('各類別平均推論時間')
+            ax.set_title('Avg Inference Time per Category')
             ax.set_xticks(x)
             ax.set_xticklabels(obj_names_list, rotation=45, ha='right')
             ax.legend()
@@ -562,7 +562,7 @@ def main(obj_names, args):
             bars = ax.bar(obj_names_list, speedups, color='#3498db', alpha=0.85, edgecolor='black')
             ax.axhline(y=1.0, color='red', linestyle='--', alpha=0.5)
             ax.set_ylabel('Speedup (x)')
-            ax.set_title('學生模型加速比')
+            ax.set_title('Student Model Speedup')
             ax.set_xticklabels(obj_names_list, rotation=45, ha='right')
             for bar, val in zip(bars, speedups):
                 ax.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.02,

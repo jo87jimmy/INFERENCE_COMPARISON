@@ -266,9 +266,9 @@ def plot_comparison(teacher_result, student_result, save_dir, obj_name):
     info_text = (
         f"{'Metric':<28}{'Teacher (origin)':<18}{'Student':<18}{'Ratio':<12}\n"
         f"{'─' * 76}\n"
-        f"{'Avg Inference Time (ms)':<28}{teacher_result['avg_time_ms']:<18.2f}{student_result['avg_time_ms']:<18.2f}{speedup:<12.2f}x\n"
+        f"{'Avg Inference Time (ms)':<28}{teacher_result['avg_time_ms']:<18.2f}{student_result['avg_time_ms']:<18.2f}{speedup:<12.2f}\n"
         f"{'Std Dev (ms)':<28}{teacher_result['std_time_ms']:<18.2f}{student_result['std_time_ms']:<18.2f}\n"
-        f"{'FPS':<28}{teacher_result['fps']:<18.1f}{student_result['fps']:<18.1f}{fps_ratio:<12.2f}x\n"
+        f"{'FPS':<28}{teacher_result['fps']:<18.1f}{student_result['fps']:<18.1f}{fps_ratio:<12.2f}\n"
         f"{'Total Inference Time (s)':<28}{teacher_result['total_time_s']:<18.3f}{student_result['total_time_s']:<18.3f}\n"
         f"{'Total Images':<28}{teacher_result['total_images']:<18}{student_result['total_images']:<18}\n"
     )
